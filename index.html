@@ -69,5 +69,98 @@ footer { color:#8f8879; text-align:center; font-size:11px; margin:16px 0 0; }
   </section>
   <footer>Personal profile page</footer>
 </main>
+  
+<!-- PREMIUM WELCOME ANIMATION -->
+<style>
+  #flash-welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+
+  #flash-welcome.hide {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .welcome-content {
+    padding: 25px;
+    animation: welcomeAppear 1.5s ease both;
+  }
+
+  .welcome-line {
+    width: 0;
+    height: 2px;
+    background: #d4af37;
+    margin: 20px auto;
+    box-shadow: 0 0 15px #d4af37;
+    animation: lineGrow 1.5s ease 0.5s forwards;
+  }
+
+  .welcome-title {
+    color: #d4af37;
+    font-size: 15px;
+    letter-spacing: 8px;
+    margin-bottom: 22px;
+  }
+
+  .welcome-name {
+    color: #fff;
+    font-size: clamp(24px, 6vw, 38px);
+    letter-spacing: 3px;
+    font-weight: bold;
+  }
+
+  .welcome-tagline {
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+  }
+
+  @keyframes welcomeAppear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes lineGrow {
+    to { width: 85%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #flash-welcome, .welcome-content, .welcome-line {
+      animation: none;
+      transition: none;
+    }
+    .welcome-line { width: 85%; }
+  }
+</style>
+
+<div id="flash-welcome">
+  <div class="welcome-content">
+    <div class="welcome-title">WELCOME</div>
+    <div class="welcome-line"></div>
+    <div class="welcome-name">SIHINA D PRASANNA</div>
+    <div class="welcome-tagline">BEYOND THE ORDINARY</div>
+    <div class="welcome-line"></div>
+  </div>
+</div>
+
+<script>
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      const welcome = document.getElementById("flash-welcome");
+      if (welcome) welcome.classList.add("hide");
+    }, 3500);
+  });
+</script>
+<!-- END PREMIUM WELCOME ANIMATION -->
+
 </body>
 </html>
