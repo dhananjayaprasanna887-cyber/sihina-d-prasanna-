@@ -674,8 +674,59 @@ new GLTFLoader().load('./eastern-hemlock-tree.glb', (gltf) => {
     }
   );
 
+  
+// TWO CONTINUOUS WATERFALLS
+const waterfallCanvas = document.createElement('canvas');
+waterfallCanvas.width = 128;
+waterfallCanvas.height = 512;
+
+const ctx = waterfallCanvas.getContext('2d');
+const gradient = ctx.createLinearGradient(0, 0, 128, 0);
+
+gradient.addColorStop(0, 'rgba(40,150,210,0)');
+gradient.addColorStop(0.2, 'rgba(130,220,255,0.65)');
+gradient.addColorStop(0.5, 'rgba(235,250,255,0.95)');
+gradient.addColorStop(0.8, 'rgba(100,200,245,0.7)');
+gradient.addColorStop(1, 'rgba(40,150,210,0)');
+
+ctx.fillStyle = gradient;
+ctx.fillRect(0, 0, 128, 512);
+
+for (let i = 0; i < 35; i++) {
+  const x = Math.random() * 128;
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fillRect(x, 0, 1 + Math.random() * 3, 512);
+}
+
+const waterfallTexture = new THREE.CanvasTexture(waterfallCanvas);
+waterfallTexture.colorSpace = THREE.SRGBColorSpace;
+waterfallTexture.wrapT = THREE.RepeatWrapping;
+
+const waterfallMaterial = new THREE.MeshBasicMaterial({
+  map: waterfallTexture,
+  transparent: true,
+  opacity: 0.85,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+
+const waterfalls = [];
+
+for (const x of [-5.2, 5.2]) {
+  const waterfall = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.2, 9),
+    waterfallMaterial
+  );
+
+  waterfall.position.set(x, -4.1, 5.4);
+  scene.add(waterfall);
+  waterfalls.push(waterfall);
+}
+
   function animate() {
     requestAnimationFrame(animate);
+    waterfallTexture.offset.y -= 0.025;
+waterfallTexture.needsUpdate = true;
     controls.update();
     renderer.render(scene, camera);
   }
