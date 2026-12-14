@@ -602,7 +602,7 @@ ground.position.y = -2.5;
 scene.add(ground);
 
   
-loader.load('./eastern-hemlock-tree.glb', (gltf) => {
+new GLTFLoader().load('./eastern-hemlock-tree.glb', (gltf) => {
   const treeTemplate = gltf.scene;
 
   const originalBox = new THREE.Box3().setFromObject(treeTemplate);
