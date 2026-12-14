@@ -69,6 +69,92 @@ footer { color:#8f8879; text-align:center; font-size:11px; margin:16px 0 0; }
   </section>
   <footer>Personal profile page</footer>
 
+  <!-- DAILY INSPIRATION SECTION -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Cinzel:wght@500;600&display=swap');
+
+.daily-inspiration {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  text-align: center;
+  background: linear-gradient(145deg,#151515,#080808);
+  border: 1px solid #b89543;
+  border-radius: 18px;
+  box-shadow: 0 0 22px rgba(212,175,55,.12);
+}
+
+.daily-heading {
+  color: #d4af37;
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  letter-spacing: 4px;
+}
+
+.daily-divider {
+  width: 75px;
+  height: 2px;
+  margin: 20px auto;
+  background: #d4af37;
+  box-shadow: 0 0 10px #d4af37;
+}
+
+.daily-quote {
+  color: #f4e8ce;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-style: italic;
+line-height: 1.5;
+  min-height: 90px;
+}
+
+.daily-footer {
+  color: #d4af37;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+</style>
+
+<div class="daily-inspiration">
+  <div class="daily-heading">DAILY INSPIRATION</div>
+  <div class="daily-divider"></div>
+
+  <div class="daily-quote" id="dailyQuote">
+    "Your journey is yours. Make it extraordinary."
+  </div>
+
+  <div class="daily-divider"></div>
+  <div class="daily-footer">
+    ✦ BE YOUR OWN INSPIRATION ✦
+  </div>
+</div>
+
+<script>
+(function() {
+  const quotes = [
+    "Your journey is yours. Make it extraordinary.",
+    "Dream in silence. Let your success make the noise.",
+    "Be the reason someone believes in good people.",
+    "A beautiful mind creates a beautiful world.",
+    "Never stop becoming a better version of yourself.",
+    "Your attitude determines your direction.",
+    "Create a life that feels like your own masterpiece.",
+    "Small steps can lead to extraordinary destinations.",
+    "Stay humble. Think big. Keep growing.",
+    "The best is yet to come."
+  ];
+
+  const today = new Date();
+  const start = new Date(today.getFullYear(), 0, 0);
+  const day = Math.floor((today - start) / 86400000);
+
+  document.getElementById("dailyQuote").textContent =
+    '"' + quotes[(day - 1) % quotes.length] + '"';
+})();
+</script>
+<!-- END DAILY INSPIRATION -->
   
 <!-- MY GALLERY SECTION -->
 <section id="my-gallery">
@@ -213,92 +299,8 @@ function closeGallery() {
 
 </main>
   
-<!-- DAILY INSPIRATION SECTION -->
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Cinzel:wght@500;600&display=swap');
 
-.daily-inspiration {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 30px 20px;
-  text-align: center;
-  background: linear-gradient(145deg,#151515,#080808);
-  border: 1px solid #b89543;
-  border-radius: 18px;
-  box-shadow: 0 0 22px rgba(212,175,55,.12);
-}
 
-.daily-heading {
-  color: #d4af37;
-  font-family: 'Cinzel', serif;
-  font-size: 17px;
-  letter-spacing: 4px;
-}
-
-.daily-divider {
-  width: 75px;
-  height: 2px;
-  margin: 20px auto;
-  background: #d4af37;
-  box-shadow: 0 0 10px #d4af37;
-}
-
-.daily-quote {
-  color: #f4e8ce;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
-  font-style: italic;
-  line-height: 1.5;
-  min-height: 90px;
-}
-
-.daily-footer {
-  color: #d4af37;
-  font-family: 'Cinzel', serif;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 20px;
-}
-</style>
-
-<div class="daily-inspiration">
-  <div class="daily-heading">DAILY INSPIRATION</div>
-  <div class="daily-divider"></div>
-
-  <div class="daily-quote" id="dailyQuote">
-    "Your journey is yours. Make it extraordinary."
-  </div>
-
-  <div class="daily-divider"></div>
-  <div class="daily-footer">
-    ✦ BE YOUR OWN INSPIRATION ✦
-  </div>
-</div>
-
-<script>
-(function() {
-  const quotes = [
-    "Your journey is yours. Make it extraordinary.",
-    "Dream in silence. Let your success make the noise.",
-    "Be the reason someone believes in good people.",
-    "A beautiful mind creates a beautiful world.",
-    "Never stop becoming a better version of yourself.",
-    "Your attitude determines your direction.",
-    "Create a life that feels like your own masterpiece.",
-    "Small steps can lead to extraordinary destinations.",
-    "Stay humble. Think big. Keep growing.",
-    "The best is yet to come."
-  ];
-
-  const today = new Date();
-  const start = new Date(today.getFullYear(), 0, 0);
-  const day = Math.floor((today - start) / 86400000);
-
-  document.getElementById("dailyQuote").textContent =
-    '"' + quotes[(day - 1) % quotes.length] + '"';
-})();
-</script>
-<!-- END DAILY INSPIRATION -->
 
 <!-- PREMIUM WELCOME ANIMATION -->
 <style>
