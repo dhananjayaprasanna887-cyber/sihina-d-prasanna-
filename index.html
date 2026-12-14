@@ -471,7 +471,16 @@ line-height: 1.5;
 }
 </style>
 
+
 <script>
+const holoGallery = document.querySelector("#holo-gallery");
+const holoOrbit = document.querySelector(".holo-orbit");
+
+let holoRotation = 0;
+let holoDragging = false;
+let holoStartX = 0;
+let holoLastTime = 0;
+
 function openGallery(img) {
   document.getElementById("gallery-full-image").src = img.src;
   document.getElementById("gallery-view").style.display = "flex";
@@ -480,6 +489,42 @@ function openGallery(img) {
 function closeGallery() {
   document.getElementById("gallery-view").style.display = "none";
 }
+
+holoGallery.addEventListener("pointerdown", (e) => {
+  holoDragging = true;
+  holoStartX = e.clientX;
+  holoGallery.setPointerCapture(e.pointerId);
+});
+
+holoGallery.addEventListener("pointermove", (e) => {
+  if (!holoDragging) return;
+
+  const movement = e.clientX - holoStartX;
+  holoRotation += movement * 0.6;
+  holoStartX = e.clientX;
+
+  holoOrbit.style.transform = `rotateY(${holoRotation}deg)`;
+});
+
+holoGallery.addEventListener("pointerup", () => {
+  holoDragging = false;
+});
+
+holoGallery.addEventListener("pointercancel", () => {
+  holoDragging = false;
+});
+
+function animateHolo(time) {
+  if (holoLastTime && !holoDragging) {
+    holoRotation += (time - holoLastTime) * 0.008;
+    holoOrbit.style.transform = `rotateY(${holoRotation}deg)`;
+  }
+
+  holoLastTime = time;
+  requestAnimationFrame(animateHolo);
+}
+
+requestAnimationFrame(animateHolo);
 </script>
 <!-- END MY GALLERY -->
 
