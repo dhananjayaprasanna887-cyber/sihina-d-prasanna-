@@ -794,6 +794,46 @@ waterfallTexture.needsUpdate = true;
 }
 </script>
 
+  <script>
+const coin = document.querySelector("#sdp-coin .coin-container img");
+
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+let rotateX = 0;
+let rotateY = 0;
+
+coin.addEventListener("pointerdown", (e) => {
+  isDragging = true;
+  startX = e.clientX;
+  startY = e.clientY;
+  coin.setPointerCapture(e.pointerId);
+  coin.style.cursor = "grabbing";
+});
+
+coin.addEventListener("pointermove", (e) => {
+  if (!isDragging) return;
+
+  rotateY += (e.clientX - startX) * 0.8;
+  rotateX -= (e.clientY - startY) * 0.8;
+
+  startX = e.clientX;
+  startY = e.clientY;
+
+  coin.style.transform =
+    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+coin.addEventListener("pointerup", () => {
+  isDragging = false;
+  coin.style.cursor = "grab";
+});
+
+coin.addEventListener("pointercancel", () => {
+  isDragging = false;
+  coin.style.cursor = "grab";
+});
+  </script>
 
 </body>
 </html>
