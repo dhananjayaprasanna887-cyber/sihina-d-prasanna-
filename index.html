@@ -802,18 +802,26 @@ waterfallTexture.needsUpdate = true;
   <script>
 const coin = document.querySelector("#sdp-coin .coin-container img");
 
+
+<script>
+const coin = document.querySelector("#sdp-coin .coin-container img");
+
 let isDragging = false;
 let startX = 0;
 let startY = 0;
 let rotateX = 0;
 let rotateY = 0;
+let autoRotate = 0;
+let lastTime = 0;
+
+coin.style.animation = "none";
+coin.style.transformStyle = "preserve-3d";
 
 coin.addEventListener("pointerdown", (e) => {
   isDragging = true;
   startX = e.clientX;
   startY = e.clientY;
   coin.setPointerCapture(e.pointerId);
-  coin.style.cursor = "grabbing";
 });
 
 coin.addEventListener("pointermove", (e) => {
@@ -826,19 +834,34 @@ coin.addEventListener("pointermove", (e) => {
   startY = e.clientY;
 
   coin.style.transform =
-    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    `rotateX(${rotateX}deg) rotateY(${rotateY + autoRotate}deg)`;
 });
 
 coin.addEventListener("pointerup", () => {
   isDragging = false;
-  coin.style.cursor = "grab";
 });
 
 coin.addEventListener("pointercancel", () => {
   isDragging = false;
-  coin.style.cursor = "grab";
 });
-  </script>
+
+function animateCoin(time) {
+  if (lastTime) {
+    autoRotate += (time - lastTime) * 0.015;
+  }
+  lastTime = time;
+
+  if (!isDragging) {
+    coin.style.transform =
+      `rotateX(${rotateX}deg) rotateY(${rotateY + autoRotate}deg)`;
+  }
+
+  requestAnimationFrame(animateCoin);
+}
+
+requestAnimationFrame(animateCoin);
+</script>
+
 
 </body>
 </html>
