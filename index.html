@@ -93,6 +93,50 @@ footer { color:#8f8879; text-align:center; font-size:11px; margin:16px 0 0; }
 }
 </style>
 
+  <style>
+#sdp-coin {
+  text-align: center;
+  padding: 35px 10px;
+  margin: 35px auto;
+  background: #050505;
+  border: 1px solid rgba(218,174,91,0.35);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+#sdp-coin h2 {
+  color: #e9c46a;
+  letter-spacing: 3px;
+  font-size: 20px;
+}
+
+.coin-container {
+  perspective: 1000px;
+  width: min(85vw, 420px);
+  margin: 25px auto;
+}
+
+.coin-container img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  animation: coinSpin 12s linear infinite;
+  filter: drop-shadow(0 0 22px rgba(255,190,50,0.5));
+}
+
+#sdp-coin p {
+  color: #e9c46a;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+@keyframes coinSpin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+  </style> 
+  
 </head>
 <body>
 <main class="wrap">
