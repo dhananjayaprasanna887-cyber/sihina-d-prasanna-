@@ -330,29 +330,109 @@ line-height: 1.5;
   margin: auto;
 }
 
-#my-gallery .gallery-grid img {
+/* SDP GOLD HOLOGRAM GALLERY */
+
+#my-gallery .holo-gallery {
   width: 100%;
-  height: 190px;
+  max-width: 850px;
+  height: 430px;
+  margin: 20px auto 0;
+  position: relative;
+  perspective: 1100px;
+  overflow: hidden;
+}
+
+#my-gallery .holo-orbit {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+#my-gallery .holo-card {
+  position: absolute;
+  width: 145px;
+  height: 210px;
+  top: 50%;
+  left: 50%;
   object-fit: cover;
-  border: 1px solid #8f7026;
-  border-radius: 9px;
+  border: 2px solid #D4AF37;
+  border-radius: 12px;
+  box-shadow:
+    0 0 12px rgba(212,175,55,0.7),
+    0 0 35px rgba(212,175,55,0.25),
+    inset 0 0 15px #D4AF37;
   cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
+  backface-visibility: visible;
+  transition: filter 0.4s, box-shadow 0.4s;
 }
 
-#my-gallery .gallery-grid img:active {
-  transform: scale(0.97);
-  box-shadow: 0 0 15px #D4AF37;
+#my-gallery .holo-card:nth-child(1) {
+  transform: translate(-50%,-50%) rotateY(0deg) translateZ(220px);
 }
 
-@media (min-width: 700px) {
-  #my-gallery .gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  #my-gallery .gallery-grid img {
-    height: 250px;
-  }
+#my-gallery .holo-card:nth-child(2) {
+  transform: translate(-50%,-50%) rotateY(60deg) translateZ(220px);
 }
+
+#my-gallery .holo-card:nth-child(3) {
+  transform: translate(-50%,-50%) rotateY(120deg) translateZ(220px);
+}
+
+#my-gallery .holo-card:nth-child(4) {
+  transform: translate(-50%,-50%) rotateY(180deg) translateZ(220px);
+}
+
+#my-gallery .holo-card:nth-child(5) {
+  transform: translate(-50%,-50%) rotateY(240deg) translateZ(220px);
+}
+
+#my-gallery .holo-card:nth-child(6) {
+  transform: translate(-50%,-50%) rotateY(300deg) translateZ(220px);
+}
+
+#my-gallery .holo-card:active {
+  box-shadow: 0 0 35px #D4AF37;
+}
+
+@media (max-width: 600px) {
+  #my-gallery .holo-gallery {
+    height: 370px;
+  }
+
+  #my-gallery .holo-card {
+    width: 115px;
+    height: 165px;
+  }
+
+  #my-gallery .holo-card:nth-child(n) {
+    --card-depth: 155px;
+  }
+
+  #my-gallery .holo-card:nth-child(1) {
+    transform: translate(-50%,-50%) rotateY(0deg) translateZ(155px);
+  }
+
+  #my-gallery .holo-card:nth-child(2) {
+    transform: translate(-50%,-50%) rotateY(60deg) translateZ(155px);
+  }
+
+  #my-gallery .holo-card:nth-child(3) {
+    transform: translate(-50%,-50%) rotateY(120deg) translateZ(155px);
+  }
+
+  #my-gallery .holo-card:nth-child(4) {
+    transform: translate(-50%,-50%) rotateY(180deg) translateZ(155px);
+  }
+
+  #my-gallery .holo-card:nth-child(5) {
+    transform: translate(-50%,-50%) rotateY(240deg) translateZ(155px);
+  }
+
+  #my-gallery .holo-card:nth-child(6) {
+    transform: translate(-50%,-50%) rotateY(300deg) translateZ(155px);
+  }
+  }
 
 #gallery-view {
   display: none;
