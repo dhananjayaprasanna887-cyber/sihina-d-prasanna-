@@ -525,6 +525,99 @@ function closeGallery() {
 }
 </script>
 
+  
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const container = document.getElementById('island-3d');
+
+if (container) {
+  container.innerHTML = '';
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9bb6c4);
+  scene.fog = new THREE.Fog(0x9bb6c4, 35, 100);
+
+  const camera = new THREE.PerspectiveCamera(
+    45, container.clientWidth / container.clientHeight, 0.1, 300
+  );
+  camera.position.set(12, 9, 16);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  container.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.5;
+  controls.minDistance = 5;
+  controls.maxDistance = 35;
+
+  scene.add(new THREE.HemisphereLight(0xddeeff, 0x526044, 2));
+
+  const sunlight = new THREE.DirectionalLight(0xffedcf, 3);
+  sunlight.position.set(10, 18, 8);
+  scene.add(sunlight);
+
+  const ground = new THREE.Mesh(
+    new THREE.CylinderGeometry(8, 5, 2, 48, 4),
+    new THREE.MeshStandardMaterial({ color: 0x536c43, roughness: 1 })
+  );
+  ground.position.y = -1;
+  scene.add(ground);
+
+  const loader = new GLTFLoader();
+  loader.load(
+    './medieval-castle-ruin.glb',
+    (gltf) => {
+      const castle = gltf.scene;
+      const box = new THREE.Box3().setFromObject(castle);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+
+      const maxDim = Math.max(size.x, size.y, size.z);
+      castle.scale.setScalar(6 / maxDim);
+      castle.position.set(
+        -center.x * castle.scale.x,
+        -box.min.y * castle.scale.y,
+        -center.z * castle.scale.z
+      );
+      scene.add(castle);
+    },
+    undefined,
+    (error) => {
+      console.error('Castle loading error:', error);
+      container.insertAdjacentHTML(
+        'beforeend',
+        '<p style="color:white">Castle loading failed. Check the model file.</p>'
+      );
+    }
+  );
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+}
+</script>
+
 
 </body>
 </html>
